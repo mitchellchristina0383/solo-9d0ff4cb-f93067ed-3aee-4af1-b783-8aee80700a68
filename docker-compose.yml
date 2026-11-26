@@ -7,6 +7,9 @@ services:
     init: false
     ports:
       - "8001:8001"
+      # 预留给调试客户端连接的端口段：预留/启动 API 只负责在容器内占住端口，
+      # 宿主机要直接连样例时，请选择本段内的端口（20200-20299）。
+      - "20200-20299:20200-20299"
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health')"]
       interval: 5s
